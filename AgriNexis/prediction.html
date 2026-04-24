@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Prediction | AgriNexis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="prediction" data-protected="farmer">
+  <div id="pageLoader" class="loader-overlay">
+    <div class="leaf-loader"></div>
+    <p>Loading Prediction Engine...</p>
+  </div>
+
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a class="brand" href="index.html">🌿 AgriNexis</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="prediction.html" aria-current="page">Prediction</a></li>
+        <li><a href="irrigation.html">Irrigation</a></li>
+        <li><a href="reports.html">Reports</a></li>
+        <li><button id="logoutBtn" class="btn btn-sm">Logout</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container section">
+    <section class="section-head reveal">
+      <h1>AI Crop Recommendation Engine</h1>
+      <p>Get irrigation, disease-risk and fertilizer suggestions from simulated smart insights.</p>
+    </section>
+
+    <section class="grid-2 reveal">
+      <form id="predictionForm" class="glass-card" novalidate>
+        <h2>Input Farm Conditions</h2>
+
+        <label for="cropType">Crop Type</label>
+        <select id="cropType" name="cropType" required>
+          <option value="">Select crop</option>
+          <option value="paddy">Paddy</option>
+          <option value="sugarcane">Sugarcane</option>
+          <option value="banana">Banana</option>
+          <option value="cotton">Cotton</option>
+          <option value="groundnut">Groundnut</option>
+        </select>
+
+        <label for="soilMoisture">Soil Moisture (%)</label>
+        <input id="soilMoisture" name="soilMoisture" type="number" min="0" max="100" required />
+
+        <label for="temperature">Temperature (°C)</label>
+        <input id="temperature" name="temperature" type="number" min="10" max="55" required />
+
+        <label for="humidity">Humidity (%)</label>
+        <input id="humidity" name="humidity" type="number" min="0" max="100" required />
+
+        <button class="btn" type="submit">Generate Recommendation</button>
+      </form>
+
+      <article class="glass-card" aria-live="polite">
+        <h2>Recommendation Output</h2>
+        <div id="predictionResult" class="result-list">
+          <p>Submit inputs to see intelligent recommendations.</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <button id="scrollTopBtn" class="scroll-top" aria-label="Scroll to top">↑</button>
+  <div id="toastRoot" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

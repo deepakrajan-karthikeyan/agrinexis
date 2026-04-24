@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel | AgriNexis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body data-page="admin" data-protected="admin">
+  <div id="pageLoader" class="loader-overlay">
+    <div class="leaf-loader"></div>
+    <p>Loading Admin Panel...</p>
+  </div>
+
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Admin navigation">
+      <a class="brand" href="../index.html">🌿 AgriNexis Admin</a>
+      <ul class="nav-links static-links">
+        <li><button id="logoutBtn" class="btn btn-sm">Logout</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container section">
+    <section class="section-head reveal">
+      <h1>Admin Management</h1>
+      <p>Monitor registered farmers and maintain platform access records.</p>
+      <button class="btn btn-sm" data-logout>Logout</button>
+    </section>
+
+    <section class="glass-card reveal">
+      <h3>Total Registered Farmers: <span id="totalFarmers">0</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Phone</th>
+              <th>Location</th>
+              <th>Crop</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="farmersTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <button id="scrollTopBtn" class="scroll-top" aria-label="Scroll to top">↑</button>
+  <div id="toastRoot" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="../js/auth.js"></script>
+  <script src="../js/script.js"></script>
+</body>
+</html>

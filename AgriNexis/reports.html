@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reports | AgriNexis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="reports" data-protected="farmer">
+  <div id="pageLoader" class="loader-overlay">
+    <div class="leaf-loader"></div>
+    <p>Loading Reports...</p>
+  </div>
+
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a class="brand" href="index.html">🌿 AgriNexis</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="prediction.html">Prediction</a></li>
+        <li><a href="irrigation.html">Irrigation</a></li>
+        <li><a href="reports.html" aria-current="page">Reports</a></li>
+        <li><button id="logoutBtn" class="btn btn-sm">Logout</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container section">
+    <section class="section-head reveal">
+      <h1>Smart Reports & Insights</h1>
+      <p>Visual trends for moisture, temperature, and water usage from your farm data simulation.</p>
+    </section>
+
+    <section class="card-grid reveal">
+      <article class="glass-card chart-card">
+        <h3>Weekly Moisture Line Chart</h3>
+        <canvas id="moistureChart" width="700" height="320" aria-label="Weekly Moisture Line Chart"></canvas>
+      </article>
+      <article class="glass-card chart-card">
+        <h3>Temperature Graph</h3>
+        <canvas id="tempChart" width="700" height="320" aria-label="Temperature Graph"></canvas>
+      </article>
+      <article class="glass-card chart-card">
+        <h3>Water Usage Bar Chart</h3>
+        <canvas id="waterChart" width="700" height="320" aria-label="Water Usage Bar Chart"></canvas>
+      </article>
+    </section>
+  </main>
+
+  <button id="scrollTopBtn" class="scroll-top" aria-label="Scroll to top">↑</button>
+  <div id="toastRoot" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

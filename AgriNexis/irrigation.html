@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Irrigation Automation | AgriNexis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="irrigation" data-protected="farmer">
+  <div id="pageLoader" class="loader-overlay">
+    <div class="leaf-loader"></div>
+    <p>Loading Irrigation Automation...</p>
+  </div>
+
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a class="brand" href="index.html">🌿 AgriNexis</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="prediction.html">Prediction</a></li>
+        <li><a href="irrigation.html" aria-current="page">Irrigation</a></li>
+        <li><a href="reports.html">Reports</a></li>
+        <li><button id="logoutBtn" class="btn btn-sm">Logout</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container section">
+    <section class="section-head reveal">
+      <h1>Irrigation Automation Control</h1>
+      <p>Set tank capacities, choose irrigation duration, and start or stop automation.</p>
+    </section>
+
+    <section class="grid-2 reveal">
+      <form id="irrigationForm" class="glass-card" novalidate>
+        <h2>Automation Inputs</h2>
+
+        <label for="tankOneCapacity">Tank 1 Capacity (liters)</label>
+        <input id="tankOneCapacity" name="tankOneCapacity" type="number" min="100" required />
+
+        <label for="tankTwoCapacity">Tank 2 Capacity (liters)</label>
+        <input id="tankTwoCapacity" name="tankTwoCapacity" type="number" min="100" required />
+
+        <label for="irrigationDuration">Duration (minutes)</label>
+        <input id="irrigationDuration" name="irrigationDuration" type="number" min="1" max="240" required />
+
+        <div class="hero-actions">
+          <button id="startIrrigationBtn" class="btn" type="submit">Start Automation</button>
+          <button id="stopIrrigationBtn" class="btn btn-outline" type="button">Stop Automation</button>
+        </div>
+      </form>
+
+      <article class="glass-card" aria-live="polite">
+        <h2>Automation Status</h2>
+        <div class="result-list">
+          <p><strong>Status:</strong> <span id="irrigationStatus">Idle</span></p>
+          <p><strong>Time Remaining:</strong> <span id="irrigationRemaining">--</span></p>
+          <p><strong>Tank 1 Remaining:</strong> <span id="tankOneRemaining">--</span></p>
+          <p><strong>Tank 2 Remaining:</strong> <span id="tankTwoRemaining">--</span></p>
+          <p><strong>Expected Water Usage:</strong> <span id="waterUsageEstimate">--</span></p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <button id="scrollTopBtn" class="scroll-top" aria-label="Scroll to top">↑</button>
+  <div id="toastRoot" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

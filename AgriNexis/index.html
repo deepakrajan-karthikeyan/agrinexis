@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgriNexis – The Smart Farming Hub</title>
+  <meta name="description" content="AgriNexis helps farmers monitor soil, weather, irrigation and resource usage with intelligent insights." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="home">
+  <div id="pageLoader" class="loader-overlay">
+    <div class="leaf-loader"></div>
+    <p>Loading AgriNexis...</p>
+  </div>
+
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a class="brand" href="index.html">🌿 AgriNexis</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="prediction.html">Prediction</a></li>
+        <li><a href="reports.html">Reports</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a class="btn btn-sm" href="auth/login.html">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container reveal">
+      <div class="hero-content">
+        <h1>Farming Powered by Intelligence</h1>
+        <p>Monitor soil, weather, and irrigation in real-time with a clean, farmer-first smart platform designed for sustainable growth.</p>
+        <div class="hero-actions">
+          <a class="btn" href="dashboard.html">Open Dashboard</a>
+          <a class="btn btn-outline" href="prediction.html">Try Prediction</a>
+        </div>
+        <figure class="hero-cover">
+          <img src="assets/images/AgriNexis_cover.png" alt="AgriNexis cover" />
+        </figure>
+      </div>
+      <div class="hero-card glass-card">
+        <h3>Live Farm Snapshot</h3>
+        <div class="metric-grid">
+          <article>
+            <p>Soil Moisture</p>
+            <h4 id="liveSoil">--%</h4>
+          </article>
+          <article>
+            <p>Temperature</p>
+            <h4 id="liveTemp">--°C</h4>
+          </article>
+          <article>
+            <p>Humidity</p>
+            <h4 id="liveHumidity">--%</h4>
+          </article>
+          <article>
+            <p>Tank Level</p>
+            <h4 id="liveTank">--%</h4>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section container reveal">
+      <h2>About AgriNexis</h2>
+      <p>
+        AgriNexis is a smart agriculture platform that combines IoT-inspired monitoring, predictive recommendations, and
+        actionable alerts to help farmers save water, improve crop yield, and make informed daily decisions.
+      </p>
+    </section>
+
+    <section id="features" class="section container reveal">
+      <h2>Core Smart Features</h2>
+      <div class="card-grid">
+        <article class="feature-card"><h3>Smart Irrigation</h3><p>Water only when needed using live moisture data and recommendations.</p></article>
+        <article class="feature-card"><h3>Crop Disease Detection</h3><p>Identify risk patterns early and reduce crop loss with alerts.</p></article>
+        <article class="feature-card"><h3>Weather Insights</h3><p>Track rainfall chance and temperature changes to plan efficiently.</p></article>
+        <article class="feature-card"><h3>Soil Monitoring</h3><p>Stay updated on soil condition trends across your farm zones.</p></article>
+        <article class="feature-card"><h3>Storage Monitoring</h3><p>View water tank availability and switch between sources quickly.</p></article>
+        <article class="feature-card"><h3>Farmer Alerts</h3><p>Receive actionable warnings for heat, moisture, and disease risk.</p></article>
+      </div>
+    </section>
+
+    <section class="section container reveal">
+      <h2>Impact So Far</h2>
+      <div class="stats-grid">
+        <article class="stat-card">
+          <p>Farms Connected</p>
+          <h3 class="counter" id="statFarmsConnected" data-live-counter="true">0</h3>
+        </article>
+        <article class="stat-card">
+          <p>Water Saved (KL)</p>
+          <h3 class="counter" id="statWaterSaved" data-live-counter="true">0</h3>
+        </article>
+        <article class="stat-card">
+          <p>Yield Increased (%)</p>
+          <h3 class="counter" id="statYieldIncreased" data-live-counter="true">0</h3>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <p>© 2026 AgriNexis – The Smart Farming Hub</p>
+      <div class="social-links" aria-label="Social links">
+        <a href="#" aria-label="LinkedIn">LinkedIn</a>
+        <a href="#" aria-label="X">X</a>
+        <a href="#" aria-label="YouTube">YouTube</a>
+      </div>
+    </div>
+  </footer>
+
+  <button id="scrollTopBtn" class="scroll-top" aria-label="Scroll to top">↑</button>
+  <div id="toastRoot" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

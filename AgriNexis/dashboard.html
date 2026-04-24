@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | AgriNexis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="dashboard" data-protected="farmer">
+  <div id="pageLoader" class="loader-overlay">
+    <div class="leaf-loader"></div>
+    <p>Loading Dashboard...</p>
+  </div>
+
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a class="brand" href="index.html">🌿 AgriNexis</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="dashboard.html" aria-current="page">Dashboard</a></li>
+        <li><a href="prediction.html">Prediction</a></li>
+        <li><a href="irrigation.html">Irrigation</a></li>
+        <li><a href="reports.html">Reports</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><button id="logoutBtn" class="btn btn-sm">Logout</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container dashboard-layout">
+    <aside class="sidebar glass-card reveal" aria-label="Dashboard sidebar">
+      <h2>Farm Control</h2>
+      <p id="welcomeUser">Welcome Farmer</p>
+      <ul>
+        <li><a href="dashboard.html">Farm Status</a></li>
+        <li><a href="prediction.html">AI Prediction</a></li>
+        <li><a href="irrigation.html">Irrigation</a></li>
+        <li><a href="reports.html">Reports</a></li>
+      </ul>
+      <button class="btn btn-sm" data-logout>Logout</button>
+    </aside>
+
+    <section class="dashboard-main">
+      <div class="section-head reveal">
+        <h1>Smart Farm Dashboard</h1>
+        <p id="dashboardTime">--</p>
+      </div>
+
+      <section class="card-grid reveal" aria-label="Farm status cards">
+        <article class="status-card">
+          <h3>Soil Moisture</h3>
+          <p id="dbSoil">--%</p>
+        </article>
+        <article class="status-card">
+          <h3>Temperature</h3>
+          <p id="dbTemp">--°C</p>
+        </article>
+        <article class="status-card">
+          <h3>Humidity</h3>
+          <p id="dbHumidity">--%</p>
+        </article>
+        <article class="status-card">
+          <h3>Irrigation Status</h3>
+          <p id="dbIrrigation">Idle</p>
+        </article>
+      </section>
+
+      <section class="grid-2 reveal">
+        <article class="glass-card">
+          <h3>Crop Health Indicator</h3>
+          <div class="progress-wrap" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Crop Health">
+            <div id="cropHealthBar" class="progress-bar"></div>
+          </div>
+          <p id="cropHealthText">Healthy</p>
+        </article>
+
+        <article class="glass-card">
+          <h3>Weather Panel</h3>
+          <p>Rain Chance: <strong id="rainChance">--%</strong></p>
+          <p>Wind Speed: <strong id="windSpeed">-- km/h</strong></p>
+          <p>Heat Index: <strong id="heatIndex">--</strong></p>
+        </article>
+      </section>
+
+      <section class="glass-card reveal">
+        <h3>Sensor Data Table</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Sensor</th>
+                <th>Value</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="sensorTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="glass-card reveal">
+        <h3>Automated Alerts</h3>
+        <ul id="alertList" class="alert-list"></ul>
+      </section>
+    </section>
+  </main>
+
+  <button id="scrollTopBtn" class="scroll-top" aria-label="Scroll to top">↑</button>
+  <div id="toastRoot" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

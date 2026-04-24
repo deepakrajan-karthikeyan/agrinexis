@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact | AgriNexis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="contact">
+  <div id="pageLoader" class="loader-overlay">
+    <div class="leaf-loader"></div>
+    <p>Loading Contact...</p>
+  </div>
+
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a class="brand" href="index.html">🌿 AgriNexis</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="irrigation.html">Irrigation</a></li>
+        <li><a href="reports.html">Reports</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+        <li><a class="btn btn-sm" href="auth/login.html">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container section">
+    <section class="section-head reveal">
+      <h1>Get in Touch with AgriNexis</h1>
+      <p>Share your farming challenges and our team will help optimize your resource strategy.</p>
+    </section>
+
+    <section class="glass-card reveal form-wrap">
+      <form id="contactForm" novalidate>
+        <label for="contactName">Name</label>
+        <input id="contactName" name="contactName" type="text" required />
+
+        <label for="contactPhone">Phone</label>
+        <input id="contactPhone" name="contactPhone" type="tel" required />
+
+        <label for="contactLocation">Location</label>
+        <input id="contactLocation" name="contactLocation" type="text" required />
+
+        <label for="contactCrop">Crop</label>
+        <input id="contactCrop" name="contactCrop" type="text" required />
+
+        <label for="contactMessage">Message</label>
+        <textarea id="contactMessage" name="contactMessage" rows="5" required></textarea>
+
+        <button class="btn" type="submit">Send Message</button>
+      </form>
+    </section>
+  </main>
+
+  <button id="scrollTopBtn" class="scroll-top" aria-label="Scroll to top">↑</button>
+  <div id="toastRoot" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

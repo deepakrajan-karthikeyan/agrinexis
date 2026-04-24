@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-client-id" content="YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com" />
+  <title>Login | AgriNexis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body data-page="login">
+  <div id="pageLoader" class="loader-overlay">
+    <div class="leaf-loader"></div>
+    <p>Loading Login...</p>
+  </div>
+
+  <main class="auth-shell container">
+    <section class="auth-card glass-card reveal">
+      <h1>Login to AgriNexis</h1>
+      <p>Choose your role and continue to your smart farming workspace.</p>
+
+      <form id="loginForm" novalidate>
+        <label for="loginRole">Role</label>
+        <select id="loginRole" name="loginRole" required>
+          <option value="farmer">Farmer</option>
+          <option value="admin">Admin</option>
+        </select>
+
+        <label for="loginId">Phone / Admin ID</label>
+        <input id="loginId" name="loginId" type="text" required />
+
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" name="loginPassword" type="password" required />
+
+        <button class="btn" type="submit">Login</button>
+      </form>
+
+      <div class="social-auth">
+        <p>or continue with</p>
+        <div class="social-actions">
+          <button type="button" class="btn btn-outline social-btn" data-social-login="google">Continue with Google</button>
+          <button type="button" class="btn btn-outline social-btn" data-social-login="facebook">Continue with Facebook</button>
+        </div>
+      </div>
+
+      <p class="auth-switch">New farmer? <a href="register.html">Register here</a></p>
+      <p class="auth-switch"><a href="../index.html">← Back to Home</a></p>
+    </section>
+  </main>
+
+  <div id="toastRoot" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/script.js"></script>
+</body>
+</html>
